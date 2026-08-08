@@ -1,0 +1,27 @@
+schema_version = "1.0.0"
+
+id = "orbiter"
+version = "0.1.0"
+name = "Orbiter"
+type = "add-on"
+
+blender_version_min = "5.2.0"
+
+license = [
+  "SPDX:MIT",
+]
+
+# Files to exclude when building the installable zip with
+# `blender --command extension build`.
+# NOTE: setting this REPLACES the defaults, so the default patterns
+# (__pycache__/, /.git/, /*.zip) must be listed again here.
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.git/",
+  "/*.zip",
+  "/*.bat",
+  "/.gitignore",
+  "/.idea/",
+  "/dev_loader.py",
+]
