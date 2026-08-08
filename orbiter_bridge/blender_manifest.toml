@@ -1,8 +1,19 @@
 schema_version = "1.0.0"
 
-id = "orbiter"
+# `id` becomes part of the module path Blender imports the installed extension
+# under (bl_ext.<repo>.<id>), so it must be a valid Python identifier: letters,
+# digits and underscores only. Dots and hyphens are rejected, which is why the
+# reverse-DNS identifier in the spec (com.aseaki.orbiter.bridge) cannot be used
+# here. Keep this equal to the folder name so the development loader and the
+# installed extension agree on the import name.
+id = "orbiter_bridge"
 version = "0.1.0"
 name = "Orbiter"
+# `tagline` is required: max 64 characters, and it must not end with punctuation.
+tagline = "A minimal starter template for learning add-on development"
+# `maintainer` is required, but an email address is optional - a bare name is
+# accepted. TBD until a public identity is chosen; see AGENTS.md section 12.
+maintainer = "TBD"
 type = "add-on"
 
 blender_version_min = "5.2.0"

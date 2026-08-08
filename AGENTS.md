@@ -149,6 +149,25 @@ Blender が要求する命名パターンです。従わないと登録時にエ
 
 - **`bl_info` 辞書は書かない。** 本アドオンは Extension 形式で、メタ情報は `blender_manifest.toml` にあります。
   `bl_info` を併記すると Blender が警告を出します。
+
+### `blender_manifest.toml` の制約（Blender 5.2 で実測確認済み）
+
+| フィールド | 制約 | 備考 |
+|---|---|---|
+| `id` | **Python の識別子として有効な文字のみ**（英数字と `_`）。ドット・ハイフンは不可 | installed 時に `bl_ext.<repo>.<id>` の一部になるため。フォルダ名と一致させる |
+| `tagline` | **必須**。64 文字以内。**末尾に句読点を置けない** | 省略すると `missing "tagline"` で検証失敗 |
+| `maintainer` | **必須**。ただしメールアドレスは任意で、**名前だけでも有効** | 省略すると `missing "maintainer"` で検証失敗 |
+| `schema_version` | マニフェスト書式のバージョン。`version` とは別物 | 一括置換で巻き込まないよう注意 |
+
+> **仕様書 §1.3 の `com.aseaki.orbiter.bridge` は `id` に使えません。**
+> あれは macOS のバンドル ID と同じ逆ドメイン形式で、スタンドアローンアプリ側の識別子としては妥当ですが、
+> Blender の `id` に入れると `Not a valid Python identifier` で弾かれます（実測確認済み）。
+
+変更したら必ず検証コマンドを通すこと。
+
+```
+blender --command extension validate orbiter_bridge
+```
 - 新しい Operator / Panel を追加したら、`orbiter_bridge/__init__.py` 末尾の `classes` タプルに必ず加えること
   （`register()` / `unregister()` がそこを走査します）。
 
@@ -268,8 +287,8 @@ Claude は Codex の成果物を検証し、エラーや参照漏れを見つけ
 
 | ファイル | 内容 |
 |---|---|
-| `orbiter_bridge/blender_manifest.toml` | `maintainer` がプレースホルダ（`Your Name <you@example.com>`）のまま。`id` も仕様書 §1.3 の `com.aseaki.orbiter.bridge` と不一致（要ユーザー判断） |
-| `orbiter_bridge/dev_loader.py` | コメント内に旧プロジェクト名 `my_first_addon` が残存 |
+| `orbiter_bridge/blender_manifest.toml` | `maintainer = "TBD"` のまま。**一般公開の前に必ず実際の値へ差し替えること**（§11 のとおり要ユーザー承認） |
+| `orbiter_bridge/blender_manifest.toml` | `name` / `tagline` がひな形時代の文言（`"Orbiter"` / `"A minimal starter template ..."`）のまま。Bridge の実装時に実態へ合わせる |
 | `README.md` | Orbiter ではなく「学習用テンプレート」の説明のまま。全面書き換えが必要 |
 | `orbiter_spec_v0.3.md` §12 | 未決事項 Q1〜Q9 が未解決 |
 | リポジトリ全体 | **コミット 0 件**。バージョン管理の安全網がまだ無い |

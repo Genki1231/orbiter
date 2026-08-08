@@ -20,7 +20,10 @@ def main():
     addon_directory = Path(__file__).resolve().parent
 
     # The package name comes from the folder name rather than being hard-coded.
-    # For a folder named `my_first_addon`, this produces `my_first_addon`.
+    # This add-on lives in `orbiter_bridge`, so that is the import name. Keep it
+    # equal to `id` in blender_manifest.toml: renaming the folder changes how the
+    # package is imported during development, but not how Blender loads the
+    # installed extension.
     module_name = addon_directory.name
 
     # Python must search the directory CONTAINING the package, not the package
